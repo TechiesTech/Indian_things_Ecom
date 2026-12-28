@@ -1,6 +1,6 @@
-package indianthings.backend.user.repository;
+package indianthings.backend.repository;
 
-import indianthings.backend.user.entity.User;
+import indianthings.backend.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

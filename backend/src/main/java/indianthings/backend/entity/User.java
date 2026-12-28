@@ -1,6 +1,6 @@
-package indianthings.backend.user.entity;
+package indianthings.backend.entity;
 
-import indianthings.backend.user.enums.UserRole;
+import indianthings.backend.enums.UserRole;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

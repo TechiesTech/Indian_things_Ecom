@@ -1,4 +1,4 @@
-package indianthings.backend.user.enums;
+package indianthings.backend.enums;
 
 public enum UserRole {
     USER,

@@ -1,9 +1,9 @@
-package indianthings.backend.user.controller;
+package indianthings.backend.controller;
 
-import indianthings.backend.user.dto.response.UserResponse;
-import indianthings.backend.user.service.UserService;
-import indianthings.backend.user.dto.request.CreateUserRequest;
-import indianthings.backend.user.dto.request.UpdateUserRequest;
+import indianthings.backend.dto.response.UserResponse;
+import indianthings.backend.service.UserService;
+import indianthings.backend.dto.request.CreateUserRequest;
+import indianthings.backend.dto.request.UpdateUserRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -22,7 +22,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/users")
-@CrossOrigin(origins = "*")
 public class UserController {
 
     private final UserService service;
