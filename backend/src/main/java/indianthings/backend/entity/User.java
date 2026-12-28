@@ -37,6 +37,9 @@ public class User {
     @Column(name = "permanent_address", columnDefinition = "TEXT")
     private String permanentAddress;
 
+    @Column(name = "current_address", columnDefinition = "TEXT")
+    private String currentAddress;
+
     @Column(nullable = false, length = 50)
     private String username;
 
@@ -110,6 +113,14 @@ public class User {
 
     public void setPermanentAddress(String permanentAddress) {
         this.permanentAddress = permanentAddress;
+    }
+
+    public String getCurrentAddress() {
+        return currentAddress;
+    }
+
+    public void setCurrentAddress(String currentAddress) {
+        this.currentAddress = currentAddress;
     }
 
     public String getUsername() {
