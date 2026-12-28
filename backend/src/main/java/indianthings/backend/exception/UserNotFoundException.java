@@ -1,4 +1,4 @@
-package indianthings.backend.user.exception;
+package indianthings.backend.exception;
 
 public class UserNotFoundException extends RuntimeException {
     public UserNotFoundException(Long id) {

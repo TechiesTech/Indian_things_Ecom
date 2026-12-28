@@ -1,13 +1,13 @@
-package indianthings.backend.user.service;
+package indianthings.backend.service;
 
-import indianthings.backend.user.enums.UserRole;
-import indianthings.backend.user.dto.request.CreateUserRequest;
-import indianthings.backend.user.dto.request.UpdateUserRequest;
-import indianthings.backend.user.dto.response.UserResponse;
-import indianthings.backend.user.entity.User;
-import indianthings.backend.user.exception.UserConflictException;
-import indianthings.backend.user.exception.UserNotFoundException;
-import indianthings.backend.user.repository.UserRepository;
+import indianthings.backend.enums.UserRole;
+import indianthings.backend.dto.request.CreateUserRequest;
+import indianthings.backend.dto.request.UpdateUserRequest;
+import indianthings.backend.dto.response.UserResponse;
+import indianthings.backend.entity.User;
+import indianthings.backend.exception.UserConflictException;
+import indianthings.backend.exception.UserNotFoundException;
+import indianthings.backend.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;

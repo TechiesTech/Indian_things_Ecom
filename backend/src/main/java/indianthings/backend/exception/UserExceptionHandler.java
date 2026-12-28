@@ -1,4 +1,4 @@
-package indianthings.backend.user.exception;
+package indianthings.backend.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

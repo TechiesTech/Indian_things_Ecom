@@ -1,12 +1,12 @@
 package indianthings.backend.user;
 
-import indianthings.backend.user.dto.request.CreateUserRequest;
-import indianthings.backend.user.dto.response.UserResponse;
-import indianthings.backend.user.entity.User;
-import indianthings.backend.user.enums.UserRole;
-import indianthings.backend.user.exception.UserConflictException;
-import indianthings.backend.user.repository.UserRepository;
-import indianthings.backend.user.service.UserService;
+import indianthings.backend.dto.request.CreateUserRequest;
+import indianthings.backend.dto.response.UserResponse;
+import indianthings.backend.entity.User;
+import indianthings.backend.enums.UserRole;
+import indianthings.backend.exception.UserConflictException;
+import indianthings.backend.repository.UserRepository;
+import indianthings.backend.service.UserService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;

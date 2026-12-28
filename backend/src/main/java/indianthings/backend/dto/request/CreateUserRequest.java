@@ -1,6 +1,6 @@
-package indianthings.backend.user.dto.request;
+package indianthings.backend.dto.request;
 
-import indianthings.backend.user.enums.UserRole;
+import indianthings.backend.enums.UserRole;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

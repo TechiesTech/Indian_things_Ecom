@@ -1,7 +1,7 @@
-package indianthings.backend.user.dto.response;
+package indianthings.backend.dto.response;
 
-import indianthings.backend.user.enums.UserRole;
-import indianthings.backend.user.entity.User;
+import indianthings.backend.enums.UserRole;
+import indianthings.backend.entity.User;
 
 import java.time.Instant;
 
