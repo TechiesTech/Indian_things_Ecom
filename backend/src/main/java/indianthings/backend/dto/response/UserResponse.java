@@ -4,6 +4,8 @@ import indianthings.backend.enums.UserRole;
 import indianthings.backend.entity.User;
 
 import java.time.Instant;
+import java.time.OffsetDateTime;
+import java.time.ZoneId;
 
 public record UserResponse(
         Long id,
@@ -12,12 +14,15 @@ public record UserResponse(
         String mobileNumber,
         String alternateMobileNumber,
         String permanentAddress,
+        String currentAddress,
         String username,
         UserRole userRole,
-        Instant createdAt,
-        Instant updatedAt,
-        Instant deletedAt
+        OffsetDateTime createdAt,
+        OffsetDateTime updatedAt,
+        OffsetDateTime deletedAt
 ) {
+    private static final ZoneId IST = ZoneId.of("Asia/Kolkata");
+
     public static UserResponse from(User user) {
         return new UserResponse(
                 user.getId(),
@@ -26,11 +31,16 @@ public record UserResponse(
                 user.getMobileNumber(),
                 user.getAlternateMobileNumber(),
                 user.getPermanentAddress(),
+                user.getCurrentAddress(),
                 user.getUsername(),
                 user.getUserRole(),
-                user.getCreatedAt(),
-                user.getUpdatedAt(),
-                user.getDeletedAt()
+                toIst(user.getCreatedAt()),
+                toIst(user.getUpdatedAt()),
+                toIst(user.getDeletedAt())
         );
+    }
+
+    private static OffsetDateTime toIst(Instant instant) {
+        return instant == null ? null : instant.atZone(IST).toOffsetDateTime();
     }
 }
