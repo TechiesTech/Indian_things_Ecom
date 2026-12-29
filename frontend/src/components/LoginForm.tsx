@@ -21,6 +21,8 @@ const getRequestErrorMessage = (error: unknown, fallback: string) => {
 
 interface LoginFormProps {
   onLoginSuccess: () => void;
+  isModal?: boolean;
+  onCancel?: () => void;
 }
 
 interface UserOtpVerifyResponse {
@@ -35,7 +37,7 @@ interface UserOtpVerifyResponse {
   };
 }
 
-export const LoginForm: React.FC<LoginFormProps> = ({ onLoginSuccess }) => {
+export const LoginForm: React.FC<LoginFormProps> = ({ onLoginSuccess, isModal = false, onCancel }) => {
   const { updateUserProfile } = useCart();
   const [details, setDetails] = useState({ name: '', email: '', mobile: '' });
   const [otp, setOtp] = useState('');
@@ -102,7 +104,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onLoginSuccess }) => {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-100 px-4 py-8 font-['Plus_Jakarta_Sans',sans-serif] text-slate-900">
+    <main className={`flex items-center justify-center px-4 py-8 font-['Plus_Jakarta_Sans',sans-serif] text-slate-900 ${isModal ? 'h-full bg-slate-950/70' : 'min-h-screen bg-slate-100'}`}>
       <section aria-labelledby="login-title" className="w-full max-w-md overflow-hidden rounded-xl bg-white shadow-xl">
         <header className="bg-[#131921] px-6 py-6 text-white">
           <p className="text-xs font-bold uppercase tracking-wider text-amber-400">Indian Things</p>
@@ -203,6 +205,15 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onLoginSuccess }) => {
                   Edit details
                 </button>
               </>
+            )}
+            {isModal && onCancel && (
+              <button
+                type="button"
+                onClick={onCancel}
+                className="text-sm font-semibold text-slate-500 hover:text-slate-800"
+              >
+                Cancel
+              </button>
             )}
           </div>
         </form>

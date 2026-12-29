@@ -22,6 +22,7 @@ import {
 import confetti from 'canvas-confetti';
 import { useCart } from '../context/CartContext';
 import { Address, PlacedOrder } from '../data/products';
+import { LoginForm } from './LoginForm';
 
 export const CheckoutModal: React.FC = () => {
   const {
@@ -88,6 +89,7 @@ export const CheckoutModal: React.FC = () => {
 
   // Confirmed order data
   const [confirmedOrder, setConfirmedOrder] = useState<PlacedOrder | null>(null);
+  const [showLogin, setShowLogin] = useState(false);
 
   if (!isCheckoutOpen) return null;
 
@@ -156,6 +158,12 @@ export const CheckoutModal: React.FC = () => {
 
   const handlePlaceOrderAndPay = () => {
     if (!activeAddress) return;
+
+    if (!sessionStorage.getItem('it_user_token')) {
+      setShowLogin(true);
+      return;
+    }
+
     setIsProcessingPayment(true);
 
     let methodLabel = 'SBI Credit Card (10% Discount Applied)';
@@ -202,15 +210,17 @@ export const CheckoutModal: React.FC = () => {
   };
 
   const handleClose = () => {
+    setShowLogin(false);
     setIsCheckoutOpen(false);
     setCurrentStep(1);
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-4 backdrop-blur-sm"
-      onClick={handleClose}
-    >
+    <>
+      <div
+        className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-4 backdrop-blur-sm"
+        onClick={handleClose}
+      >
       <div
         className="relative flex max-h-[94vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
@@ -1294,6 +1304,25 @@ export const CheckoutModal: React.FC = () => {
           )}
         </div>
       </div>
-    </div>
+      </div>
+
+      {showLogin && (
+        <div
+          className="fixed inset-0 z-[70] flex items-center justify-center"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Sign in to place order"
+        >
+          <LoginForm
+            isModal
+            onCancel={() => setShowLogin(false)}
+            onLoginSuccess={() => {
+              setShowLogin(false);
+              handlePlaceOrderAndPay();
+            }}
+          />
+        </div>
+      )}
+    </>
   );
 };
