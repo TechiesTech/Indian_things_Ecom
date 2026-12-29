@@ -1,5 +1,6 @@
 package indianthings.backend.controller;
 
+import indianthings.backend.dto.request.BecomeVendorRequest;
 import indianthings.backend.dto.response.UserResponse;
 import indianthings.backend.service.UserService;
 import indianthings.backend.dto.request.CreateUserRequest;
@@ -59,5 +60,10 @@ public class UserController {
     @PostMapping("/{id}/restore")
     public UserResponse restore(@PathVariable Long id) {
         return service.restore(id);
+    }
+
+    @PostMapping("/requestVendor")
+    public UserResponse findByEmail(@Valid @RequestBody BecomeVendorRequest request){
+        return service.findByEmail(request);
     }
 }

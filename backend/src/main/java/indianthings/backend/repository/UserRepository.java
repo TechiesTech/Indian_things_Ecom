@@ -12,4 +12,5 @@ public interface UserRepository extends JpaRepository<User, Long> {
     Optional<User> findByUserIdAndDeletedAtIsNull(String userId);
     boolean existsByEmailIgnoreCaseAndDeletedAtIsNull(String email);
     boolean existsByMobileNumberAndDeletedAtIsNull(String mobileNumber);
+    Optional<User>findByEmailIgnoreCaseAndDeletedAtIsNull(String email);
 }
