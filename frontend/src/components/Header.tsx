@@ -11,6 +11,7 @@ import {
   Globe,
   X
 } from 'lucide-react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 
 interface HeaderProps {
@@ -18,6 +19,7 @@ interface HeaderProps {
   setSearchQuery: (query: string) => void;
   selectedCategory: string;
   setSelectedCategory: (cat: string) => void;
+  onSearch: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -25,20 +27,20 @@ export const Header: React.FC<HeaderProps> = ({
   setSearchQuery,
   selectedCategory,
   setSelectedCategory,
+  onSearch,
 }) => {
   const {
     totalItemsCount,
-    setIsCartDrawerOpen,
-    setIsLocationModalOpen,
-    setIsOrdersModalOpen,
-    setIsAccountModalOpen,
-    setAccountActiveTab,
     currentCity,
     currentPincode,
     orders,
     userProfile,
   } = useCart();
 
+  const navigate = useNavigate();
+  const location = useLocation();
+  const navigateToPage = (path: string) =>
+    navigate(path, { state: { returnTo: `${location.pathname}${location.search}` } });
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [accountMenuHover, setAccountMenuHover] = useState(false);
@@ -71,6 +73,7 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => {
               setSelectedCategory('all-deals');
               setSearchQuery('');
+              navigate('/');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
             className="group flex flex-col items-start rounded border border-transparent p-1.5 transition-colors hover:border-slate-600 focus:outline-none focus:ring-1 focus:ring-amber-400"
@@ -91,7 +94,9 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Delivering Location Selector */}
         <button
-          onClick={() => setIsLocationModalOpen(true)}
+          onClick={() => navigate('/delivery-location', {
+            state: { returnTo: `${location.pathname}${location.search}` },
+          })}
           className="hidden items-center gap-1.5 rounded border border-transparent p-1.5 text-left text-xs transition-colors hover:border-slate-500 sm:flex"
           title="Change delivery location"
         >
@@ -105,7 +110,13 @@ export const Header: React.FC<HeaderProps> = ({
         </button>
 
         {/* Global Search Bar */}
-        <div className="flex flex-1 max-w-2xl items-center">
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            onSearch();
+          }}
+          className="flex flex-1 max-w-2xl items-center"
+        >
           <div
             className={`flex w-full overflow-hidden rounded-md bg-white transition-shadow ${
               isSearchFocused ? 'ring-2 ring-amber-500 ring-offset-1' : ''
@@ -151,19 +162,14 @@ export const Header: React.FC<HeaderProps> = ({
 
             {/* Search Submit */}
             <button
-              onClick={() => {
-                const element = document.getElementById('catalog-section');
-                if (element) {
-                  element.scrollIntoView({ behavior: 'smooth' });
-                }
-              }}
+              type="submit"
               className="flex h-10 w-11 items-center justify-center bg-amber-400 text-slate-900 transition-colors hover:bg-amber-500 shrink-0"
               aria-label="Search"
             >
               <Search className="h-5 w-5" />
             </button>
           </div>
-        </div>
+        </form>
 
         {/* Right Navigation Actions */}
         <div className="flex items-center gap-1 sm:gap-2">
@@ -182,8 +188,8 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <button
               onClick={() => {
-                setAccountActiveTab('orders');
-                setIsAccountModalOpen(true);
+                navigateToPage('/account/orders');
+                setAccountMenuHover(false);
               }}
               className="rounded border border-transparent p-1.5 text-left text-xs leading-tight transition-colors hover:border-slate-500 focus:outline-none"
             >
@@ -209,8 +215,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <div className="space-y-1 text-xs">
                   <button
                     onClick={() => {
-                      setAccountActiveTab('orders');
-                      setIsAccountModalOpen(true);
+                      navigateToPage('/account/orders');
                       setAccountMenuHover(false);
                     }}
                     className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 hover:bg-slate-100 text-left font-medium"
@@ -221,8 +226,7 @@ export const Header: React.FC<HeaderProps> = ({
 
                   <button
                     onClick={() => {
-                      setAccountActiveTab('orders');
-                      setIsAccountModalOpen(true);
+                      navigateToPage('/orders');
                       setAccountMenuHover(false);
                     }}
                     className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 hover:bg-slate-100 text-left font-medium"
@@ -233,8 +237,7 @@ export const Header: React.FC<HeaderProps> = ({
 
                   <button
                     onClick={() => {
-                      setAccountActiveTab('addresses');
-                      setIsAccountModalOpen(true);
+                      navigateToPage('/account/addresses');
                       setAccountMenuHover(false);
                     }}
                     className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 hover:bg-slate-100 text-left font-medium"
@@ -245,8 +248,7 @@ export const Header: React.FC<HeaderProps> = ({
 
                   <button
                     onClick={() => {
-                      setAccountActiveTab('support');
-                      setIsAccountModalOpen(true);
+                      navigateToPage('/account/support');
                       setAccountMenuHover(false);
                     }}
                     className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 hover:bg-slate-100 text-left font-medium"
@@ -257,8 +259,7 @@ export const Header: React.FC<HeaderProps> = ({
 
                   <button
                     onClick={() => {
-                      setAccountActiveTab('returns');
-                      setIsAccountModalOpen(true);
+                      navigateToPage('/account/returns');
                       setAccountMenuHover(false);
                     }}
                     className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 hover:bg-slate-100 text-left font-medium text-rose-700"
@@ -273,7 +274,7 @@ export const Header: React.FC<HeaderProps> = ({
 
           {/* Returns & Orders */}
           <button
-            onClick={() => setIsOrdersModalOpen(true)}
+            onClick={() => navigateToPage('/orders')}
             className="relative rounded border border-transparent p-1.5 text-left text-xs leading-tight transition-colors hover:border-slate-500"
             title="View placed orders & status"
           >
@@ -288,7 +289,7 @@ export const Header: React.FC<HeaderProps> = ({
 
           {/* Cart Icon & Counter */}
           <button
-            onClick={() => setIsCartDrawerOpen(true)}
+            onClick={() => navigateToPage('/cart')}
             className="flex items-center gap-1 rounded border border-transparent p-1.5 text-white transition-colors hover:border-slate-500 focus:outline-none focus:ring-1 focus:ring-amber-400"
             aria-label={`Shopping Cart with ${totalItemsCount} items`}
           >
@@ -372,8 +373,7 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
           <button
             onClick={() => {
-              setAccountActiveTab('support');
-              setIsAccountModalOpen(true);
+              navigateToPage('/account/support');
             }}
             className="hidden md:inline whitespace-nowrap hover:text-amber-400 transition-colors"
           >
@@ -381,8 +381,7 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
           <button
             onClick={() => {
-              setAccountActiveTab('returns');
-              setIsAccountModalOpen(true);
+              navigateToPage('/account/returns');
             }}
             className="hidden lg:inline whitespace-nowrap hover:text-amber-400 transition-colors"
           >
@@ -394,8 +393,6 @@ export const Header: React.FC<HeaderProps> = ({
         <div
           onClick={() => {
             setSelectedCategory('all-deals');
-            const el = document.getElementById('festival-tiles-banner');
-            if (el) el.scrollIntoView({ behavior: 'smooth' });
           }}
           className="flex shrink-0 cursor-pointer items-center gap-1.5 pl-4 text-xs font-bold text-amber-300 transition-colors hover:text-amber-200"
         >
@@ -428,8 +425,6 @@ export const Header: React.FC<HeaderProps> = ({
                   onClick={() => {
                     setSelectedCategory(c.id);
                     setMobileMenuOpen(false);
-                    const el = document.getElementById('catalog-section');
-                    if (el) el.scrollIntoView({ behavior: 'smooth' });
                   }}
                   className={`block w-full text-left py-2 px-3 rounded text-sm ${
                     selectedCategory === c.id ? 'bg-amber-100 font-bold text-amber-900' : 'hover:bg-slate-100'
@@ -442,7 +437,7 @@ export const Header: React.FC<HeaderProps> = ({
               <div className="border-t pt-3 mt-4 space-y-2">
                 <button
                   onClick={() => {
-                    setIsOrdersModalOpen(true);
+                    navigateToPage('/orders');
                     setMobileMenuOpen(false);
                   }}
                   className="flex items-center gap-2 w-full text-left py-2 px-3 rounded text-sm hover:bg-slate-100"
@@ -452,7 +447,9 @@ export const Header: React.FC<HeaderProps> = ({
                 </button>
                 <button
                   onClick={() => {
-                    setIsLocationModalOpen(true);
+                    navigate('/delivery-location', {
+                      state: { returnTo: `${location.pathname}${location.search}` },
+                    });
                     setMobileMenuOpen(false);
                   }}
                   className="flex items-center gap-2 w-full text-left py-2 px-3 rounded text-sm hover:bg-slate-100"

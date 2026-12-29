@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import {
-  X,
   Trash2,
   Plus,
   Minus,
+  ArrowLeft,
   ArrowRight,
   ShieldCheck,
   Tag,
@@ -11,13 +11,12 @@ import {
   Sparkles,
   ShoppingBag,
 } from 'lucide-react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 
 export const CartDrawer: React.FC = () => {
   const {
     cart,
-    isCartDrawerOpen,
-    setIsCartDrawerOpen,
     removeFromCart,
     updateQuantity,
     totalItemsCount,
@@ -29,13 +28,13 @@ export const CartDrawer: React.FC = () => {
     finalTotal,
     applyCoupon,
     removeCoupon,
-    setIsCheckoutOpen,
   } = useCart();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const returnTo = typeof location.state?.returnTo === 'string' ? location.state.returnTo : '/';
 
   const [couponInput, setCouponInput] = useState('');
   const [couponStatus, setCouponStatus] = useState<string | null>(null);
-
-  if (!isCartDrawerOpen) return null;
 
   const handleApplyCoupon = (code: string) => {
     const res = applyCoupon(code);
@@ -44,8 +43,9 @@ export const CartDrawer: React.FC = () => {
   };
 
   const handleProceedToCheckout = () => {
-    setIsCartDrawerOpen(false);
-    setIsCheckoutOpen(true);
+    navigate('/checkout', {
+      state: { returnTo: `${location.pathname}${location.search}` },
+    });
   };
 
   const freeDeliveryThreshold = 499;
@@ -54,14 +54,8 @@ export const CartDrawer: React.FC = () => {
   const deliveryProgress = Math.min(100, Math.round((subtotal / freeDeliveryThreshold) * 100));
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm transition-opacity"
-      onClick={() => setIsCartDrawerOpen(false)}
-    >
-      <div
-        className="flex h-full w-full max-w-md flex-col bg-white shadow-2xl transition-transform"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <section className="mx-auto w-full max-w-5xl px-3 py-5 sm:px-6">
+      <div className="flex min-h-[65vh] w-full flex-col rounded-xl border border-slate-200 bg-white shadow-sm">
         {/* Fixed Drawer Header */}
         <div className="flex items-center justify-between border-b border-slate-200 px-3 py-2 sm:px-4 shrink-0">
           <div className="flex items-center gap-2">
@@ -71,11 +65,12 @@ export const CartDrawer: React.FC = () => {
             </h2>
           </div>
           <button
-            onClick={() => setIsCartDrawerOpen(false)}
-            className="rounded-full p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+            onClick={() => navigate(returnTo)}
+            className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900"
             aria-label="Close cart"
           >
-            <X className="h-4 w-4" />
+            <ArrowLeft className="h-4 w-4" />
+            Continue shopping
           </button>
         </div>
 
@@ -115,11 +110,7 @@ export const CartDrawer: React.FC = () => {
                   Explore our festive deals starting at ₹199 and add your favorites.
                 </p>
                 <button
-                  onClick={() => {
-                    setIsCartDrawerOpen(false);
-                    const el = document.getElementById('festival-tiles-banner');
-                    if (el) el.scrollIntoView({ behavior: 'smooth' });
-                  }}
+                  onClick={() => navigate('/')}
                   className="mt-5 rounded-lg bg-amber-400 px-5 py-2.5 text-xs font-bold text-slate-950 hover:bg-amber-500 shadow-sm"
                 >
                   Shop Festival Deals
@@ -323,6 +314,6 @@ export const CartDrawer: React.FC = () => {
           </div>
         )}
       </div>
-    </div>
+    </section>
   );
 };

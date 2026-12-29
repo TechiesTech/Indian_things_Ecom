@@ -21,7 +21,10 @@ const getRequestErrorMessage = (error: unknown, fallback: string) => {
 
 interface LoginFormProps {
   onLoginSuccess: () => void;
+<<<<<<< Updated upstream
   isModal?: boolean;
+=======
+>>>>>>> Stashed changes
   onCancel?: () => void;
 }
 
@@ -37,7 +40,11 @@ interface UserOtpVerifyResponse {
   };
 }
 
+<<<<<<< Updated upstream
 export const LoginForm: React.FC<LoginFormProps> = ({ onLoginSuccess, isModal = false, onCancel }) => {
+=======
+export const LoginForm: React.FC<LoginFormProps> = ({ onLoginSuccess, onCancel }) => {
+>>>>>>> Stashed changes
   const { updateUserProfile } = useCart();
   const [details, setDetails] = useState({ name: '', email: '', mobile: '' });
   const [otp, setOtp] = useState('');
@@ -104,7 +111,11 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onLoginSuccess, isModal = 
   };
 
   return (
+<<<<<<< Updated upstream
     <main className={`flex items-center justify-center px-4 py-8 font-['Plus_Jakarta_Sans',sans-serif] text-slate-900 ${isModal ? 'h-full bg-slate-950/70' : 'min-h-screen bg-slate-100'}`}>
+=======
+    <main className="fixed inset-0 z-[70] flex min-h-screen items-center justify-center bg-slate-950/70 px-4 py-8 font-['Plus_Jakarta_Sans',sans-serif] text-slate-900">
+>>>>>>> Stashed changes
       <section aria-labelledby="login-title" className="w-full max-w-md overflow-hidden rounded-xl bg-white shadow-xl">
         <header className="bg-[#131921] px-6 py-6 text-white">
           <p className="text-xs font-bold uppercase tracking-wider text-amber-400">Indian Things</p>
@@ -184,7 +195,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onLoginSuccess, isModal = 
               disabled={isLoading}
               className="rounded-md bg-amber-400 px-4 py-2.5 text-sm font-bold text-slate-950 hover:bg-amber-500 disabled:cursor-wait disabled:opacity-60"
             >
-              {isLoading ? 'Please wait...' : otpRequested ? 'Verify and open dashboard' : 'Send OTP'}
+              {isLoading ? 'Please wait...' : otpRequested ? 'Verify and continue to order' : 'Send OTP'}
             </button>
             {otpRequested && (
               <>
@@ -206,7 +217,11 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onLoginSuccess, isModal = 
                 </button>
               </>
             )}
+<<<<<<< Updated upstream
             {isModal && onCancel && (
+=======
+            {onCancel && (
+>>>>>>> Stashed changes
               <button
                 type="button"
                 onClick={onCancel}

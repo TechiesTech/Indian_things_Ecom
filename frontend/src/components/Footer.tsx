@@ -1,9 +1,11 @@
 import React from 'react';
-import { ArrowUp, ShieldCheck, Heart } from 'lucide-react';
-import { useCart } from '../context/CartContext';
+import { ArrowUp } from 'lucide-react';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 export const Footer: React.FC = () => {
-  const { setIsOrdersModalOpen, setIsLocationModalOpen } = useCart();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const returnTo = `${location.pathname}${location.search}`;
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -56,17 +58,26 @@ export const Footer: React.FC = () => {
             <h4 className="font-bold text-white mb-3">Let Us Help You</h4>
             <ul className="space-y-2">
               <li>
-                <button onClick={() => setIsOrdersModalOpen(true)} className="hover:text-amber-400 text-left">
-                  Your Account &amp; Orders
+                <button
+                  onClick={() => navigate('/account/orders', { state: { returnTo } })}
+                  className="hover:text-amber-400 text-left"
+                >
+                  Your Account
                 </button>
               </li>
               <li>
-                <button onClick={() => setIsOrdersModalOpen(true)} className="hover:text-amber-400 text-left">
+                <button
+                  onClick={() => navigate('/account/returns', { state: { returnTo } })}
+                  className="hover:text-amber-400 text-left"
+                >
                   Returns Centre &amp; Tracking
                 </button>
               </li>
               <li>
-                <button onClick={() => setIsLocationModalOpen(true)} className="hover:text-amber-400 text-left">
+                <button
+                  onClick={() => navigate('/delivery-location', { state: { returnTo } })}
+                  className="hover:text-amber-400 text-left"
+                >
                   Delivery Rates &amp; Policies
                 </button>
               </li>

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import {
-  X,
-  User,
+  ArrowLeft,
   Package,
   MapPin,
   Headphones,
@@ -27,12 +27,10 @@ import {
 import { useCart } from '../context/CartContext';
 import { Address, PaymentMethod, UserProfile } from '../data/products';
 
+type AccountSection = 'orders' | 'addresses' | 'support' | 'returns' | 'payments';
+
 export const AccountModal: React.FC = () => {
   const {
-    isAccountModalOpen,
-    setIsAccountModalOpen,
-    accountActiveTab,
-    setAccountActiveTab,
     orders,
     addresses,
     addAddress,
@@ -47,6 +45,13 @@ export const AccountModal: React.FC = () => {
     userProfile,
     updateUserProfile,
   } = useCart();
+  const { section } = useParams<{ section: string }>();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const returnTo = typeof location.state?.returnTo === 'string' ? location.state.returnTo : '/';
+  const accountActiveTab = (section || 'orders') as AccountSection;
+  const setAccountActiveTab = (tab: AccountSection) =>
+    navigate(`/account/${tab}`, { state: location.state });
 
   // Address editing state
   const [editingAddressId, setEditingAddressId] = useState<string | null>(null);
@@ -101,8 +106,6 @@ export const AccountModal: React.FC = () => {
     gender: userProfile.gender || 'male',
   });
   const [preferencesForm, setPreferencesForm] = useState(userProfile.preferences);
-
-  if (!isAccountModalOpen) return null;
 
   const handleStartEdit = (addr: Address) => {
     setEditingAddressId(addr.id);
@@ -272,53 +275,47 @@ export const AccountModal: React.FC = () => {
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-4 backdrop-blur-sm"
-      onClick={() => setIsAccountModalOpen(false)}
-    >
-      <div
-        className="relative flex h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <section className="mx-auto w-full max-w-6xl px-4 py-8">
         {/* Top Header & User Profile Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between border-b border-slate-800 bg-[#131921] px-5 py-4 text-white">
+        <div className="mb-6 flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-tr from-amber-500 to-orange-400 font-bold text-slate-950 text-base shadow">
               {userProfile.fullName.split(' ').map(n => n[0]).join('').toUpperCase()}
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-base font-bold text-white">{userProfile.fullName}</h3>
+                <h1 className="text-xl font-bold text-slate-900">Hello, {userProfile.fullName}</h1>
                 <span className={`rounded px-2 py-0.5 text-[10px] font-bold border ${
                   userProfile.membershipLevel === 'prime' 
-                    ? 'bg-amber-400/20 text-amber-300 border-amber-400/40' 
+                    ? 'bg-amber-100 text-amber-800 border-amber-300' 
                     : userProfile.membershipLevel === 'premium'
-                    ? 'bg-purple-400/20 text-purple-300 border-purple-400/40'
-                    : 'bg-slate-400/20 text-slate-300 border-slate-400/40'
+                    ? 'bg-purple-100 text-purple-700 border-purple-200'
+                    : 'bg-slate-100 text-slate-600 border-slate-200'
                 }`}>
                   {userProfile.membershipLevel === 'prime' ? 'Prime Member' : userProfile.membershipLevel === 'premium' ? 'Premium' : 'Standard'}
                 </span>
               </div>
-              <p className="text-xs text-slate-400">
+              <p className="mt-1 text-sm text-slate-500">
                 {userProfile.email} · +91 {userProfile.phone} · Member since {userProfile.memberSince}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 mt-3 sm:mt-0">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => setIsEditingProfile(!isEditingProfile)}
-              className="flex items-center gap-1.5 rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-bold text-slate-300 hover:bg-slate-700 hover:text-white"
+              className="flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
             >
               <Edit2 className="h-3.5 w-3.5" />
               <span>{isEditingProfile ? 'Cancel' : 'Edit Profile'}</span>
             </button>
             <button
-              onClick={() => setIsAccountModalOpen(false)}
-              className="rounded-full p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white"
-              aria-label="Close modal"
+              onClick={() => navigate(returnTo)}
+              className="flex items-center gap-1.5 rounded-lg bg-amber-400 px-3 py-2 text-xs font-bold text-slate-950 hover:bg-amber-500"
+              aria-label="Continue shopping"
             >
-              <X className="h-5 w-5" />
+              <ArrowLeft className="h-4 w-4" />
+              Continue shopping
             </button>
           </div>
         </div>
@@ -441,71 +438,45 @@ export const AccountModal: React.FC = () => {
           </div>
         )}
 
-        {/* Tab Navigation Ribbon */}
-        <div className="flex overflow-x-auto border-b border-slate-200 bg-slate-50 px-4 text-xs font-bold text-slate-600 no-scrollbar">
-          <button
-            onClick={() => setAccountActiveTab('orders')}
-            className={`flex items-center gap-2 border-b-2 py-3 px-3 transition-colors shrink-0 ${
-              accountActiveTab === 'orders'
-                ? 'border-amber-500 text-amber-900 bg-white font-black'
-                : 'border-transparent hover:text-slate-900'
-            }`}
-          >
-            <Package className="h-4 w-4 text-amber-500" />
-            <span>Orders Placed So Far ({orders.length})</span>
-          </button>
+        <div className="grid items-start gap-6 md:grid-cols-[240px_minmax(0,1fr)]">
+          <aside className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+            <h2 className="mb-3 px-2 text-sm font-bold text-slate-900">Quick links</h2>
+            <nav aria-label="Account sections" className="space-y-1">
+              {([
+                { id: 'orders', label: `Your Orders (${orders.length})`, icon: Package },
+                { id: 'addresses', label: `Your Addresses (${addresses.length})`, icon: MapPin },
+                { id: 'support', label: 'Customer Service', icon: Headphones },
+                { id: 'returns', label: 'Returns & Refunds', icon: RotateCcw },
+                { id: 'payments', label: `Payment Methods (${paymentMethods.length})`, icon: CreditCard },
+              ] as const).map(({ id, label, icon: Icon }) => (
+                <button
+                  key={id}
+                  onClick={() => setAccountActiveTab(id)}
+                  className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition-colors ${
+                    accountActiveTab === id
+                      ? 'bg-amber-50 font-bold text-amber-900'
+                      : 'text-slate-700 hover:bg-slate-50'
+                  }`}
+                >
+                  <Icon className="h-4 w-4 shrink-0" />
+                  <span>{label}</span>
+                  <ChevronRight className="ml-auto h-4 w-4 shrink-0 text-slate-400" />
+                </button>
+              ))}
+            </nav>
+          </aside>
 
-          <button
-            onClick={() => setAccountActiveTab('addresses')}
-            className={`flex items-center gap-2 border-b-2 py-3 px-3 transition-colors shrink-0 ${
-              accountActiveTab === 'addresses'
-                ? 'border-amber-500 text-amber-900 bg-white font-black'
-                : 'border-transparent hover:text-slate-900'
-            }`}
-          >
-            <MapPin className="h-4 w-4 text-emerald-600" />
-            <span>Delivery Addresses ({addresses.length})</span>
-          </button>
-
-          <button
-            onClick={() => setAccountActiveTab('support')}
-            className={`flex items-center gap-2 border-b-2 py-3 px-3 transition-colors shrink-0 ${
-              accountActiveTab === 'support'
-                ? 'border-amber-500 text-amber-900 bg-white font-black'
-                : 'border-transparent hover:text-slate-900'
-            }`}
-          >
-            <Headphones className="h-4 w-4 text-sky-600" />
-            <span>24/7 Customer Support</span>
-          </button>
-
-          <button
-            onClick={() => setAccountActiveTab('returns')}
-            className={`flex items-center gap-2 border-b-2 py-3 px-3 transition-colors shrink-0 ${
-              accountActiveTab === 'returns'
-                ? 'border-amber-500 text-amber-900 bg-white font-black'
-                : 'border-transparent hover:text-slate-900'
-            }`}
-          >
-            <RotateCcw className="h-4 w-4 text-rose-600" />
-            <span>Return Policy &amp; Replacement</span>
-          </button>
-
-          <button
-            onClick={() => setAccountActiveTab('payments')}
-            className={`flex items-center gap-2 border-b-2 py-3 px-3 transition-colors shrink-0 ${
-              accountActiveTab === 'payments'
-                ? 'border-amber-500 text-amber-900 bg-white font-black'
-                : 'border-transparent hover:text-slate-900'
-            }`}
-          >
-            <CreditCard className="h-4 w-4 text-sky-600" />
-            <span>Payment Methods ({paymentMethods.length})</span>
-          </button>
-        </div>
-
-        {/* Tab Content Area */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 bg-slate-50/50">
+          <div className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div className="border-b border-slate-200 px-5 py-4">
+              <h2 className="text-lg font-bold text-slate-900">
+                {accountActiveTab === 'orders' && 'Your Orders'}
+                {accountActiveTab === 'addresses' && 'Your Addresses'}
+                {accountActiveTab === 'support' && 'Customer Service'}
+                {accountActiveTab === 'returns' && 'Returns & Refunds'}
+                {accountActiveTab === 'payments' && 'Payment Methods'}
+              </h2>
+            </div>
+            <div className="p-4 bg-slate-50/50 sm:p-6">
           {/* ================= TAB 1: ORDERS PLACED SO FAR & TRACKING ================= */}
           {accountActiveTab === 'orders' && (
             <div className="space-y-4 max-w-3xl mx-auto">
@@ -1414,8 +1385,9 @@ export const AccountModal: React.FC = () => {
               </div>
             </div>
           )}
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
+    </section>
   );
 };

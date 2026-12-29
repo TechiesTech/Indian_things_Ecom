@@ -23,11 +23,13 @@ import confetti from 'canvas-confetti';
 import { useCart } from '../context/CartContext';
 import { Address, PlacedOrder } from '../data/products';
 import { LoginForm } from './LoginForm';
+<<<<<<< Updated upstream
+=======
+import { useLocation, useNavigate } from 'react-router-dom';
+>>>>>>> Stashed changes
 
 export const CheckoutModal: React.FC = () => {
   const {
-    isCheckoutOpen,
-    setIsCheckoutOpen,
     cart,
     totalItemsCount,
     subtotal,
@@ -44,9 +46,11 @@ export const CheckoutModal: React.FC = () => {
     updateAddress,
     deleteAddress,
     placeOrder,
-    setIsOrdersModalOpen,
     paymentMethods,
   } = useCart();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const returnTo = typeof location.state?.returnTo === 'string' ? location.state.returnTo : '/cart';
 
   // Step state: 1 = Address Gateway, 2 = Payment Gateway, 3 = Order Confirmed
   const [currentStep, setCurrentStep] = useState<1 | 2 | 3>(1);
@@ -90,8 +94,11 @@ export const CheckoutModal: React.FC = () => {
   // Confirmed order data
   const [confirmedOrder, setConfirmedOrder] = useState<PlacedOrder | null>(null);
   const [showLogin, setShowLogin] = useState(false);
+<<<<<<< Updated upstream
 
   if (!isCheckoutOpen) return null;
+=======
+>>>>>>> Stashed changes
 
   // Calculation with Bank Discount if SBI Card is chosen
   const isSbiDiscountActive = paymentMethod === 'sbi_card';
@@ -158,7 +165,10 @@ export const CheckoutModal: React.FC = () => {
 
   const handlePlaceOrderAndPay = () => {
     if (!activeAddress) return;
+<<<<<<< Updated upstream
 
+=======
+>>>>>>> Stashed changes
     if (!sessionStorage.getItem('it_user_token')) {
       setShowLogin(true);
       return;
@@ -211,19 +221,26 @@ export const CheckoutModal: React.FC = () => {
 
   const handleClose = () => {
     setShowLogin(false);
+<<<<<<< Updated upstream
     setIsCheckoutOpen(false);
+=======
+>>>>>>> Stashed changes
     setCurrentStep(1);
+    navigate(returnTo);
   };
 
   return (
     <>
+<<<<<<< Updated upstream
       <div
         className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-4 backdrop-blur-sm"
         onClick={handleClose}
       >
+=======
+    <section className="mx-auto w-full max-w-5xl px-3 py-5 sm:px-6">
+>>>>>>> Stashed changes
       <div
-        className="relative flex max-h-[94vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
+        className="relative flex w-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
       >
         {/* Top Header Bar */}
         <div className="flex items-center justify-between border-b border-slate-200 bg-slate-900 px-5 py-4 text-white">
@@ -1285,16 +1302,13 @@ export const CheckoutModal: React.FC = () => {
               {/* Action Buttons */}
               <div className="flex flex-col sm:flex-row gap-3 pt-2">
                 <button
-                  onClick={() => {
-                    handleClose();
-                    setIsOrdersModalOpen(true);
-                  }}
+                  onClick={() => navigate('/orders')}
                   className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-slate-900 py-3 text-xs font-bold text-white hover:bg-slate-800 transition-colors"
                 >
                   <span>View All Past Orders</span>
                 </button>
                 <button
-                  onClick={handleClose}
+                  onClick={() => navigate('/')}
                   className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-amber-400 py-3 text-xs font-bold text-slate-950 hover:bg-amber-500 transition-colors shadow-sm"
                 >
                   <span>Continue Shopping Festival Deals</span>
@@ -1304,6 +1318,7 @@ export const CheckoutModal: React.FC = () => {
           )}
         </div>
       </div>
+<<<<<<< Updated upstream
       </div>
 
       {showLogin && (
@@ -1322,6 +1337,17 @@ export const CheckoutModal: React.FC = () => {
             }}
           />
         </div>
+=======
+    </section>
+      {showLogin && (
+        <LoginForm
+          onCancel={() => setShowLogin(false)}
+          onLoginSuccess={() => {
+            setShowLogin(false);
+            handlePlaceOrderAndPay();
+          }}
+        />
+>>>>>>> Stashed changes
       )}
     </>
   );

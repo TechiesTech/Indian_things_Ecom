@@ -1,9 +1,12 @@
 import React from 'react';
 import { CheckCircle2, ShoppingBag, X } from 'lucide-react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 
 export const Toast: React.FC = () => {
-  const { toast, dismissToast, setIsCartDrawerOpen } = useCart();
+  const { toast, dismissToast } = useCart();
+  const navigate = useNavigate();
+  const location = useLocation();
 
   if (!toast) return null;
 
@@ -27,7 +30,9 @@ export const Toast: React.FC = () => {
         <button
           onClick={() => {
             dismissToast();
-            setIsCartDrawerOpen(true);
+            navigate('/cart', {
+              state: { returnTo: `${location.pathname}${location.search}` },
+            });
           }}
           className="mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-amber-600 hover:text-amber-700"
         >

@@ -1,21 +1,17 @@
 import React from 'react';
-import { X, Package, Calendar, MapPin, CreditCard, ChevronRight, CheckCircle2, Truck } from 'lucide-react';
+import { X, Package, Truck } from 'lucide-react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 
 export const OrdersHistoryModal: React.FC = () => {
-  const { isOrdersModalOpen, setIsOrdersModalOpen, orders, addToCart, setIsCartDrawerOpen } = useCart();
-
-  if (!isOrdersModalOpen) return null;
+  const { orders } = useCart();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const returnTo = typeof location.state?.returnTo === 'string' ? location.state.returnTo : '/';
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
-      onClick={() => setIsOrdersModalOpen(false)}
-    >
-      <div
-        className="relative flex max-h-[88vh] w-full max-w-3xl flex-col rounded-2xl bg-white shadow-2xl overflow-hidden"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <section className="mx-auto w-full max-w-5xl px-3 py-5 sm:px-6">
+      <div className="relative flex min-h-[65vh] w-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-200 bg-slate-900 px-5 py-4 text-white">
           <div className="flex items-center gap-2">
@@ -23,9 +19,9 @@ export const OrdersHistoryModal: React.FC = () => {
             <h2 className="text-base font-bold text-white">Your Orders &amp; Tracking</h2>
           </div>
           <button
-            onClick={() => setIsOrdersModalOpen(false)}
+            onClick={() => navigate(returnTo)}
             className="rounded-full p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
-            aria-label="Close orders modal"
+            aria-label="Close orders page"
           >
             <X className="h-5 w-5" />
           </button>
@@ -43,7 +39,7 @@ export const OrdersHistoryModal: React.FC = () => {
                 Your completed festival orders will appear here for easy real-time tracking.
               </p>
               <button
-                onClick={() => setIsOrdersModalOpen(false)}
+                onClick={() => navigate(returnTo)}
                 className="mt-4 rounded-lg bg-amber-400 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-amber-500"
               >
                 Browse Festival Deals
@@ -144,6 +140,6 @@ export const OrdersHistoryModal: React.FC = () => {
           )}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
