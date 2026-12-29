@@ -1,5 +1,6 @@
 package indianthings.backend.service;
 
+import indianthings.backend.dto.request.BecomeVendorRequest;
 import indianthings.backend.enums.UserRole;
 import indianthings.backend.dto.request.CreateUserRequest;
 import indianthings.backend.dto.request.UpdateUserRequest;
@@ -8,12 +9,15 @@ import indianthings.backend.entity.User;
 import indianthings.backend.exception.*;
 import indianthings.backend.mapper.UserMapper;
 import indianthings.backend.repository.UserRepository;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -29,6 +33,17 @@ public class UserService {
         this.mapper = mapper;
     }
 
+    @Transactional
+    public UserResponse findByEmail(BecomeVendorRequest request){
+        User user = repository.findByEmailIgnoreCaseAndDeletedAtIsNull(request.email()).get();
+        if(user == null){
+            throw new ResourceNotFoundException("User not found",user.getId());
+        }
+        if (passwordEncoder.matches(request.password(), user.getPasswordHash())) {
+            if(user.getUserRole().equals(UserRole.USER)) user.setUserRole(UserRole.VENDOR);
+        }
+        return UserResponse.from(repository.save(user));
+    }
     @Transactional
     public UserResponse create(CreateUserRequest request) {
         if (repository.existsByEmailIgnoreCaseAndDeletedAtIsNull(request.email())) {
