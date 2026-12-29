@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
 import { X, MapPin, Check } from 'lucide-react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 
 export const LocationModal: React.FC = () => {
-  const { isLocationModalOpen, setIsLocationModalOpen, currentPincode, currentCity, updateDeliveryPincode } = useCart();
+  const { currentPincode, currentCity, updateDeliveryPincode } = useCart();
+  const location = useLocation();
+  const navigate = useNavigate();
   const [inputPincode, setInputPincode] = useState(currentPincode);
   const [error, setError] = useState('');
-
-  if (!isLocationModalOpen) return null;
+  const returnTo = typeof location.state?.returnTo === 'string' ? location.state.returnTo : '/';
 
   const popularCities = [
     { city: 'Hyderabad', pincode: '500062' },
@@ -29,30 +31,24 @@ export const LocationModal: React.FC = () => {
     // Look up popular city or default to Current Location
     const matched = popularCities.find((c) => c.pincode === clean);
     updateDeliveryPincode(clean, matched ? matched.city : 'Selected City');
-    setIsLocationModalOpen(false);
+    navigate(returnTo);
   };
 
   const handleSelectCity = (c: { city: string; pincode: string }) => {
     updateDeliveryPincode(c.pincode, c.city);
-    setIsLocationModalOpen(false);
+    navigate(returnTo);
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
-      onClick={() => setIsLocationModalOpen(false)}
-    >
-      <div
-        className="relative w-full max-w-md rounded-2xl bg-white p-5 sm:p-6 shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <section className="mx-auto w-full max-w-3xl px-3 py-8 sm:px-6">
+      <div className="relative mx-auto w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
         <div className="flex items-center justify-between border-b pb-3">
           <div className="flex items-center gap-2">
             <MapPin className="h-5 w-5 text-amber-500" />
             <h3 className="text-base font-bold text-slate-900">Choose Delivery Location</h3>
           </div>
           <button
-            onClick={() => setIsLocationModalOpen(false)}
+            onClick={() => navigate(returnTo)}
             className="rounded-full p-1 text-slate-400 hover:bg-slate-100"
           >
             <X className="h-5 w-5" />
@@ -115,6 +111,6 @@ export const LocationModal: React.FC = () => {
           })}
         </div>
       </div>
-    </div>
+    </section>
   );
 };

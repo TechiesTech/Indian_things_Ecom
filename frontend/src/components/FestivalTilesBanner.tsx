@@ -25,10 +25,6 @@ export const FestivalTilesBanner: React.FC<FestivalTilesBannerProps> = ({
 
   const handleTileClick = (catKey: string) => {
     onSelectCategory(catKey);
-    const element = document.getElementById('catalog-section');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
   };
 
   return (

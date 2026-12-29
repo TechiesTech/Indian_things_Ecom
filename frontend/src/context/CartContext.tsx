@@ -30,25 +30,6 @@ interface CartContextType {
   finalTotal: number;
   applyCoupon: (code: string) => { success: boolean; message: string };
   removeCoupon: () => void;
-  
-  // Checkout & Drawers
-  isCartDrawerOpen: boolean;
-  setIsCartDrawerOpen: (open: boolean) => void;
-  isCheckoutOpen: boolean;
-  setIsCheckoutOpen: (open: boolean) => void;
-  isLocationModalOpen: boolean;
-  setIsLocationModalOpen: (open: boolean) => void;
-  isOrdersModalOpen: boolean;
-  setIsOrdersModalOpen: (open: boolean) => void;
-  isAccountModalOpen: boolean;
-  setIsAccountModalOpen: (open: boolean) => void;
-  accountActiveTab: 'orders' | 'addresses' | 'support' | 'returns' | 'payments';
-  setAccountActiveTab: (tab: 'orders' | 'addresses' | 'support' | 'returns' | 'payments') => void;
-
-  // Selected Product Detail Modal
-  viewingProduct: Product | null;
-  setViewingProduct: (product: Product | null) => void;
-
   // Addresses CRUD
   addresses: Address[];
   activeAddress: Address | null;
@@ -212,15 +193,6 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       return [];
     }
   });
-
-  // Modals & Drawers
-  const [isCartDrawerOpen, setIsCartDrawerOpen] = useState(false);
-  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
-  const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
-  const [isOrdersModalOpen, setIsOrdersModalOpen] = useState(false);
-  const [isAccountModalOpen, setIsAccountModalOpen] = useState(false);
-  const [accountActiveTab, setAccountActiveTab] = useState<'orders' | 'addresses' | 'support' | 'returns' | 'payments'>('orders');
-  const [viewingProduct, setViewingProduct] = useState<Product | null>(null);
 
   // Coupons
   const [appliedCoupon, setAppliedCoupon] = useState<string | null>('FESTIVAL10');
@@ -585,20 +557,6 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         finalTotal,
         applyCoupon,
         removeCoupon,
-        isCartDrawerOpen,
-        setIsCartDrawerOpen,
-        isCheckoutOpen,
-        setIsCheckoutOpen,
-        isLocationModalOpen,
-        setIsLocationModalOpen,
-        isOrdersModalOpen,
-        setIsOrdersModalOpen,
-        isAccountModalOpen,
-        setIsAccountModalOpen,
-        accountActiveTab,
-        setAccountActiveTab,
-        viewingProduct,
-        setViewingProduct,
         addresses,
         activeAddress,
         setActiveAddress,

@@ -1,9 +1,12 @@
 import React from 'react';
 import { ShieldCheck, Truck, RotateCcw, CreditCard, Sparkles } from 'lucide-react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 
 export const BankOfferBanner: React.FC = () => {
-  const { applyCoupon, setIsCartDrawerOpen } = useCart();
+  const { applyCoupon } = useCart();
+  const navigate = useNavigate();
+  const location = useLocation();
 
   return (
     <div className="mx-auto max-w-7xl px-3 sm:px-4 pt-4">
@@ -36,7 +39,9 @@ export const BankOfferBanner: React.FC = () => {
             <button
               onClick={() => {
                 applyCoupon('FESTIVAL10');
-                setIsCartDrawerOpen(true);
+                navigate('/cart', {
+                  state: { returnTo: `${location.pathname}${location.search}` },
+                });
               }}
               className="rounded-lg bg-amber-400 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-amber-500 transition-colors shadow-sm"
             >
