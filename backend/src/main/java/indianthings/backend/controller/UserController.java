@@ -50,11 +50,6 @@ public class UserController {
         return service.update(id, request);
     }
 
-    @PutMapping("/{id}")
-    public UserResponse replace(@PathVariable Long id, @Valid @RequestBody UpdateUserRequest request) {
-        return service.update(id, request);
-    }
-
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> softDelete(@PathVariable Long id) {
         service.softDelete(id);

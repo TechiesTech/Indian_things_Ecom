@@ -5,12 +5,12 @@ import indianthings.backend.dto.request.CreateUserRequest;
 import indianthings.backend.dto.request.UpdateUserRequest;
 import indianthings.backend.dto.response.UserResponse;
 import indianthings.backend.entity.User;
-import indianthings.backend.exception.UserConflictException;
-import indianthings.backend.exception.UserNotFoundException;
+import indianthings.backend.exception.*;
+import indianthings.backend.mapper.UserMapper;
 import indianthings.backend.repository.UserRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 import java.time.Instant;
 import java.util.List;
@@ -20,10 +20,13 @@ import java.util.UUID;
 public class UserService {
 
     private final UserRepository repository;
-    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+    private final PasswordEncoder passwordEncoder;
+    private final UserMapper mapper;
 
-    public UserService(UserRepository repository) {
+    public UserService(UserRepository repository, PasswordEncoder passwordEncoder, UserMapper mapper) {
         this.repository = repository;
+        this.passwordEncoder = passwordEncoder;
+        this.mapper = mapper;
     }
 
     @Transactional
@@ -34,18 +37,7 @@ public class UserService {
         if (repository.existsByMobileNumberAndDeletedAtIsNull(request.mobileNumber())) {
             throw new UserConflictException("Mobile number is already in use");
         }
-
-        User user = new User();
-        user.setUserId(UUID.randomUUID().toString().replace("-", "").substring(0, 30));
-        user.setEmail(request.email());
-        user.setMobileNumber(request.mobileNumber());
-        user.setAlternateMobileNumber(request.alternateMobileNumber());
-        user.setPermanentAddress(request.permanentAddress());
-        user.setUsername(request.username());
-        user.setUserRole(request.userRole() == null ? UserRole.USER : request.userRole());
-        user.setPasswordHash(passwordEncoder.encode(request.password()));
-
-        return UserResponse.from(repository.save(user));
+        return UserResponse.from(repository.save(mapper.mapToEntity(request)));
     }
 
     @Transactional(readOnly = true)
@@ -65,22 +57,14 @@ public class UserService {
     public UserResponse update(Long id, UpdateUserRequest request) {
         User user = getActiveUser(id);
 
-        if (request.email() != null && !request.email().equalsIgnoreCase(user.getEmail())
-                && repository.existsByEmailIgnoreCaseAndDeletedAtIsNull(request.email())) {
-            throw new UserConflictException("Email is already in use");
-        }
-        if (request.mobileNumber() != null && !request.mobileNumber().equals(user.getMobileNumber())
-                && repository.existsByMobileNumberAndDeletedAtIsNull(request.mobileNumber())) {
-            throw new UserConflictException("Mobile number is already in use");
-        }
-
-        if (request.email() != null) user.setEmail(request.email());
-        if (request.mobileNumber() != null) user.setMobileNumber(request.mobileNumber());
-        if (request.alternateMobileNumber() != null) user.setAlternateMobileNumber(request.alternateMobileNumber());
-        if (request.permanentAddress() != null) user.setPermanentAddress(request.permanentAddress());
-        if (request.username() != null) user.setUsername(request.username());
-        if (request.userRole() != null) user.setUserRole(request.userRole());
-        if (request.password() != null) user.setPasswordHash(passwordEncoder.encode(request.password()));
+        if (request.password() != null ) {
+            if (passwordEncoder.matches(request.password(), user.getPasswordHash())) {
+                if (request.alternateMobileNumber() != null) user.setAlternateMobileNumber(request.alternateMobileNumber());
+                if (request.permanentAddress() != null) user.setPermanentAddress(request.permanentAddress().toAddressString());
+                if (request.currentAddress() != null) user.setCurrentAddress(request.currentAddress().toAddressString());
+                if (request.username() != null) user.setUsername(request.username());
+            } else throw new InvalidCredentialsException("Invalid password");
+        } else throw new InvalidRequestException("Password not provided");
 
         return UserResponse.from(repository.save(user));
     }
@@ -95,7 +79,7 @@ public class UserService {
     @Transactional
     public UserResponse restore(Long id) {
         User user = repository.findById(id)
-                .orElseThrow(() -> new UserNotFoundException(id));
+                .orElseThrow(() -> new ResourceNotFoundException("User Not Found", id));
         if (user.getDeletedAt() == null) {
             throw new UserConflictException("User is not deleted");
         }
