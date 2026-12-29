@@ -16,15 +16,6 @@ import { Header } from './components/Header';
 import { FestivalTilesBanner } from './components/FestivalTilesBanner';
 import { BankOfferBanner } from './components/BankOfferBanner';
 import { CatalogSection } from './components/CatalogSection';
-<<<<<<< Updated upstream
-import { CartDrawer } from './components/CartDrawer';
-import { CheckoutModal } from './components/CheckoutModal';
-import { ProductDetailModal } from './components/ProductDetailModal';
-import { OrdersHistoryModal } from './components/OrdersHistoryModal';
-import { LocationModal } from './components/LocationModal';
-import { AccountModal } from './components/AccountModal';
-=======
->>>>>>> Stashed changes
 import { Toast } from './components/Toast';
 import { Footer } from './components/Footer';
 import { getProductBySlug } from './data/productRoutes';
@@ -342,16 +333,10 @@ export function DashboardContent() {
 
 export default function App() {
   return (
-<<<<<<< Updated upstream
-    <CartProvider>
-      <DashboardContent />
-    </CartProvider>
-=======
     <BrowserRouter>
       <CartProvider>
         <DashboardContent />
       </CartProvider>
     </BrowserRouter>
->>>>>>> Stashed changes
   );
 }
