@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+:root {
+  --brand-tertiary: #28170f;
+  --brand-tertiary-dark: #3a1e13;
+  --brand-tertiary-deep: #2b150d;
+  --brand-tertiary-bright: #481f13;
+  --brand-soft-50: #fbf6ed;
+  --brand-soft-100: #f4e8d2;
+  --brand-soft-200: #e8d2ad;
+  --brand-soft-300: #d8b67f;
+  --brand-soft-400: #c79652;
+  --brand-soft-500: #b37735;
+  --brand-soft-600: #945b25;
+  --brand-soft-700: #75451e;
+  --brand-soft-800: #56321a;
+  --brand-soft-900: #3d2414;
+  --brand-soft-950: #28170f;
+
+  --color-slate-50: #fcfaf5;
+  --color-slate-100: #f8f2e7;
+  --color-slate-200: #eadfce;
+  --color-slate-300: #d8c8ad;
+  --color-slate-400: #bca889;
+  --color-slate-500: #8f7b63;
+  --color-slate-600: #76624e;
+  --color-slate-700: #594633;
+  --color-slate-800: #38281d;
+  --color-slate-900: #241812;
+  --color-slate-950: #170e09;
+
+  --color-cyan-50: var(--brand-soft-50);
+  --color-cyan-100: var(--brand-soft-100);
+  --color-cyan-200: var(--brand-soft-200);
+  --color-cyan-300: var(--brand-soft-300);
+  --color-cyan-400: var(--brand-soft-400);
+  --color-cyan-500: var(--brand-soft-500);
+  --color-cyan-600: var(--brand-soft-600);
+  --color-cyan-700: var(--brand-soft-700);
+  --color-cyan-800: var(--brand-soft-800);
+  --color-cyan-900: var(--brand-soft-900);
+  --color-cyan-950: var(--brand-soft-950);
+  --color-sky-50: var(--brand-soft-50);
+  --color-sky-100: var(--brand-soft-100);
+  --color-sky-200: var(--brand-soft-200);
+  --color-sky-300: var(--brand-soft-300);
+  --color-sky-400: var(--brand-soft-400);
+  --color-sky-500: var(--brand-soft-500);
+  --color-sky-600: var(--brand-soft-600);
+  --color-sky-700: var(--brand-soft-700);
+  --color-sky-800: var(--brand-soft-800);
+  --color-sky-900: var(--brand-soft-900);
+  --color-sky-950: var(--brand-soft-950);
+  --color-rose-50: var(--brand-soft-50);
+  --color-rose-100: var(--brand-soft-100);
+  --color-rose-200: var(--brand-soft-200);
+  --color-rose-300: var(--brand-soft-300);
+  --color-rose-400: var(--brand-soft-400);
+  --color-rose-500: var(--brand-soft-500);
+  --color-rose-600: var(--brand-soft-600);
+  --color-rose-700: var(--brand-soft-700);
+  --color-rose-800: var(--brand-soft-800);
+  --color-rose-900: var(--brand-soft-900);
+  --color-rose-950: var(--brand-soft-950);
+  --color-indigo-50: var(--brand-soft-50);
+  --color-indigo-100: var(--brand-soft-100);
+  --color-indigo-200: var(--brand-soft-200);
+  --color-indigo-300: var(--brand-soft-300);
+  --color-indigo-400: var(--brand-soft-400);
+  --color-indigo-500: var(--brand-soft-500);
+  --color-indigo-600: var(--brand-soft-600);
+  --color-indigo-700: var(--brand-soft-700);
+  --color-indigo-800: var(--brand-soft-800);
+  --color-indigo-900: var(--brand-soft-900);
+  --color-indigo-950: var(--brand-soft-950);
+}
+
+.brand-header {
+  background-color: var(--brand-tertiary);
+}
+
+.brand-navigation,
+.brand-footer-top {
+  background-color: var(--brand-tertiary-dark);
+}
+
+.brand-footer {
+  background-color: var(--brand-tertiary-deep);
+}
+
+.brand-footer-top:hover {
+  background-color: var(--brand-tertiary);
+}
+
+.brand-footer-bottom {
+  background-color: var(--brand-tertiary);
+}
+
+.brand-offer {
+  background-color: var(--brand-tertiary-dark);
+}
+
+.brand-hero-background {
+  background-color: var(--brand-tertiary-bright);
+  min-height: calc(100vh - 90px);
+}
+
+.brand-festival-hero {
+  --festival-backdrop-height: clamp(200px, 28vh, 280px);
+  background-color: transparent;
+}
+
+.brand-festival-photo,
+.brand-festival-photo-fade {
+  bottom: var(--festival-backdrop-height);
+}
+
+.brand-festival-card-backdrop {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: var(--festival-backdrop-height);
+  background-color: var(--brand-tertiary-bright);
+}
+
+.header-live-notice {
+  position: relative;
+  min-width: 0;
+  height: 100%;
+  flex: 1;
+  overflow: hidden;
+  margin-right: 1rem;
+}
+
+.header-live-notice-track {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  animation: header-live-notice-marquee 22s linear infinite;
+}
+
+.header-live-notice:hover .header-live-notice-track {
+  animation-play-state: paused;
+}
+
+@keyframes header-live-notice-marquee {
+  from {
+    left: 100%;
+    transform: translateY(-50%);
+  }
+
+  to {
+    left: 0;
+    transform: translate(-100%, -50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-live-notice {
+    height: auto;
+    min-height: 2rem;
+  }
+
+  .header-live-notice-track {
+    position: static;
+    width: 100%;
+    animation: none;
+    transform: none;
+    flex-wrap: wrap;
+    padding: 0.5rem;
+    white-space: normal;
+  }
+}
+
+@media (min-width: 60rem) {
+  .festival-category-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.product-details-grid,
+.product-specifications-grid,
+.product-reviews-grid {
+  display: grid;
+}
+
+.product-details-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.product-purchase-panel {
+  grid-column: 1 / -1;
+}
+
+.product-specifications-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.product-specification-row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  border-bottom: 1px solid var(--color-slate-200);
+}
+
+.product-specification-row:last-child {
+  border-bottom: 0;
+}
+
+.product-reviews-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+@media (min-width: 48rem) {
+  .product-details-grid,
+  .product-specifications-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-purchase-panel {
+    grid-column: span 2;
+  }
+
+  .product-specification-row:nth-child(odd) {
+    border-right: 1px solid var(--color-slate-200);
+    padding-right: 0.75rem;
+  }
+
+  .product-specification-row:nth-child(even) {
+    padding-left: 0.75rem;
+  }
+
+  .product-reviews-grid {
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .product-details-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 280px;
+  }
+
+  .product-purchase-panel {
+    grid-column: auto;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
