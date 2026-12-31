@@ -1,21 +1,19 @@
 package indianthings.backend.dto.response;
 
-import indianthings.backend.dto.request.CreateProductRequest;
-import indianthings.backend.entity.Product;
-import indianthings.backend.entity.User;
-
 public record CreateProductResponse(
-        String productId,
         String productName,
-        String message
+        String message,
+        String manufacturerName,
+        String brandName
 
 
 ) {
-    public static CreateProductResponse from(String productId, String productName, String message) {
+    public static CreateProductResponse from(String productName, String message,String manufacturerName,String brandName) {
        return new CreateProductResponse(
-               productId,
                productName,
-               message
+               message,
+               manufacturerName,
+               brandName
        );
     }
 }

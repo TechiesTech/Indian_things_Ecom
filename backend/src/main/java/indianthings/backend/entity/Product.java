@@ -4,27 +4,35 @@ import indianthings.backend.enums.ProductStatus;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 
 @Entity
-@Table(name ="products")
+@Table(name = "products")
 public class Product {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     @Column(name = "product_id", unique = true, length = 30, nullable = false)
     private String productId;
+
     @Column(name = "product_name", nullable = false, length = 100)
     private String name;
-    @Column(name = "product_description", nullable = false, columnDefinition = "Text")
+
+    @Column(name = "product_description", nullable = false, columnDefinition = "TEXT")
     private String description;
+
     @Column(name = "category", nullable = false, length = 50)
     private String category;
+
     @ManyToOne
     @JoinColumn(
             name = "brand_id",
             referencedColumnName = "brand_id"
     )
     private Brand brand;
+
     @ManyToOne
     @JoinColumn(
             name = "created_by_vendor_id",
@@ -32,6 +40,7 @@ public class Product {
             nullable = false
     )
     private Vendor vendor;
+
     @ManyToOne
     @JoinColumn(
             name = "manufacturer_id",
@@ -39,15 +48,43 @@ public class Product {
             nullable = false
     )
     private Manufacturer manufacturer;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false)
     private ProductStatus status;
+
     @Column(name = "is_gi_tagged", columnDefinition = "BOOLEAN NOT NULL DEFAULT FALSE")
-    private Boolean giTagged;
-    @Column(name = "state", nullable = true, length = 50)
+    private Boolean giTagged = false;
+
+    @Column(name = "state", length = 50)
     private String state;
-    @Column(nullable = true, name = "rating", precision = 2, scale = 1)
+
+    @Column(name = "rating", precision = 2, scale = 1)
     private BigDecimal rating;
+
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private Instant createdAt;
+
+    @Column(name = "updated_at", nullable = false)
+    private Instant updatedAt;
+
+    @Column(name = "deleted_at")
+    private Instant deletedAt;
+
+    public Product() {
+    }
+
+    @PrePersist
+    void onCreate() {
+        Instant now = Instant.now();
+        createdAt = now;
+        updatedAt = now;
+    }
+
+    @PreUpdate
+    void onUpdate() {
+        updatedAt = Instant.now();
+    }
 
     public Long getId() {
         return id;
@@ -139,5 +176,21 @@ public class Product {
 
     public void setRating(BigDecimal rating) {
         this.rating = rating;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
+
+    public Instant getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public Instant getDeletedAt() {
+        return deletedAt;
+    }
+
+    public void setDeletedAt(Instant deletedAt) {
+        this.deletedAt = deletedAt;
     }
 }

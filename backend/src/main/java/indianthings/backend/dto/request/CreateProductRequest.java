@@ -5,6 +5,7 @@ import jakarta.validation.constraints.Size;
 
 public record CreateProductRequest(
 
+
         @NotBlank(message = "Product name is required")
         @Size(min = 3, max = 100)
         String name,
@@ -27,7 +28,10 @@ public record CreateProductRequest(
         boolean giTagged,
 
         @Size(max = 50)
-        String state
+        String state,
+
+        @NotBlank
+        String vendorId
 
 ) {
 }
