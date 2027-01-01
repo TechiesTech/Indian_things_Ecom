@@ -18,8 +18,19 @@ public class GlobalExceptionHandler {
                 .body(Map.of("message", exception.getMessage()));
     }
 
+    @ExceptionHandler(KycNotApprovedException.class)
+    public ResponseEntity<Map<String, String>>handleKycNotApproved(KycNotApprovedException exception){
+        return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                .body(Map.of("message",exception.getMessage()));
+    }
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<Map<String,String>> handleResourceNotFound(ResourceNotFoundException exception){
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(Map.of("message", exception.getMessage()));
+    }
+
     @ExceptionHandler(UserConflictException.class)
-    public ResponseEntity<Map<String, String>> handleConflict(UserConflictException exception) {
+    public ResponseEntity<Map<String,String>> handleConflict(UserConflictException exception) {
         return ResponseEntity.status(HttpStatus.CONFLICT)
                 .body(Map.of("message", exception.getMessage()));
     }

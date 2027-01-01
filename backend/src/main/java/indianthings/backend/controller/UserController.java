@@ -65,5 +65,7 @@ public class UserController {
     @PostMapping("/requestVendor")
     public UserResponse findByEmail(@Valid @RequestBody BecomeVendorRequest request){
         return service.findByEmail(request);
+
+
     }
 }

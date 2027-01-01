@@ -14,7 +14,7 @@ public class Product {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "product_id", unique = true, length = 30, nullable = false)
+    @Column(name = "product_id", unique = true, length = 60, nullable = false)
     private String productId;
 
     @Column(name = "product_name", nullable = false, length = 100)
