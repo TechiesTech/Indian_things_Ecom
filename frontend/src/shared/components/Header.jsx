@@ -17,7 +17,6 @@ export const Header = ({
     const navigateToPage = (path) => navigate(path, { state: { returnTo: `${location.pathname}${location.search}` } });
     const [isSearchFocused, setIsSearchFocused] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-    const [accountMenuHover, setAccountMenuHover] = useState(false);
     const categories = [
         { id: 'all-deals', label: 'All Categories' },
         { id: 'state-crafts', label: 'State Famous Crafts' },
@@ -109,72 +108,18 @@ export const Header = ({
             <ChevronDown className="h-3 w-3 text-slate-400"/>
           </div>
 
-          {/* Account / Hello Sign in with Dropdown & Click to Open Account Modal */}
-          <div className="relative hidden md:block" onMouseEnter={() => setAccountMenuHover(true)} onMouseLeave={() => setAccountMenuHover(false)}>
+          {/* Account / Hello Sign in */}
+          <div className="hidden md:block">
             <button onClick={() => {
             navigateToPage('/account/orders');
-            setAccountMenuHover(false);
         }} className="rounded border border-transparent p-1.5 text-left text-xs leading-tight transition-colors hover:border-slate-500 focus:outline-none">
               <span className="block text-[11px] text-slate-400">
                 Hello, {isAuthenticated ? userProfile.fullName.split(' ')[0] : 'Sign in'}
               </span>
               <span className="flex items-center gap-0.5 font-bold text-white">
-                Account &amp; Lists <ChevronDown className="h-3 w-3 text-slate-400"/>
+                Account &amp; Lists
               </span>
             </button>
-
-            {/* Quick Dropdown Menu */}
-            {accountMenuHover && (<div className="absolute right-0 top-full z-50 mt-1 w-64 rounded-xl border border-slate-200 bg-white p-3 text-slate-900 shadow-2xl animate-in fade-in-50">
-                <div className="border-b border-slate-100 pb-2 mb-2">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-xs text-slate-900">Your Account</span>
-                    {isAuthenticated && (<span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">
-                        {userProfile.membershipLevel === 'prime'
-                    ? 'Prime'
-                    : userProfile.membershipLevel === 'premium'
-                        ? 'Premium'
-                        : 'Standard'}
-                      </span>)}
-                  </div>
-                  <p className="text-[11px] text-slate-500">
-                    {isAuthenticated ? userProfile.email : 'Sign in to access your account'}
-                  </p>
-                </div>
-
-                <div className="space-y-1 text-xs">
-                  <button onClick={() => {
-                navigateToPage('/account/orders');
-                setAccountMenuHover(false);
-            }} className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 hover:bg-slate-100 text-left font-medium">
-                    <span>Orders Placed So Far ({orders.length})</span>
-                    <span className="text-[10px] text-amber-600 font-bold">&gt;</span>
-                  </button>
-
-                  <button onClick={() => {
-                navigateToPage('/account/addresses');
-                setAccountMenuHover(false);
-            }} className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 hover:bg-slate-100 text-left font-medium">
-                    <span>Edit &amp; Add Delivery Addresses</span>
-                    <span className="text-[10px] text-amber-600 font-bold">&gt;</span>
-                  </button>
-
-                  <button onClick={() => {
-                navigateToPage('/account/support');
-                setAccountMenuHover(false);
-            }} className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 hover:bg-slate-100 text-left font-medium">
-                    <span>24/7 Customer Support</span>
-                    <span className="text-[10px] text-amber-600 font-bold">&gt;</span>
-                  </button>
-
-                  <button onClick={() => {
-                navigateToPage('/account/returns');
-                setAccountMenuHover(false);
-            }} className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 hover:bg-slate-100 text-left font-medium text-rose-700">
-                    <span>7-Day Return Policy &amp; Refund</span>
-                    <span className="text-[10px] font-bold">&gt;</span>
-                  </button>
-                </div>
-              </div>)}
           </div>
 
           {/* Cart Icon & Counter */}
