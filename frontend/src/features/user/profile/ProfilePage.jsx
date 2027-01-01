@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Package, MapPin, Headphones, RotateCcw, Plus, Edit2, Trash2, CheckCircle2, AlertCircle, Clock, PhoneCall, ChevronRight, CreditCard, Smartphone, Building2, UserRoundX, LogOut, } from 'lucide-react';
+import { ArrowLeft, Package, MapPin, Headphones, RotateCcw, Plus, Edit2, Trash2, CheckCircle2, AlertCircle, Clock, PhoneCall, ChevronRight, CreditCard, Smartphone, Building2, UserRoundX, LogOut, Store } from 'lucide-react';
 import { useCart } from '../../../app/store';
 import { OrdersHistoryModal } from '../orders/OrdersPage';
 import { getAuthErrorMessage, signOut } from '../../auth/auth.api';
+import { VendorRequestForm } from './components/VendorRequestForm';
 
 const GuestAccountPrompt = ({ location }) => {
     const returnTo = `${location.pathname}${location.search}`;
@@ -301,7 +302,7 @@ export const AccountModal = () => {
         return <GuestAccountPrompt location={location}/>;
     }
 
-    return (<section className="mx-auto w-full max-w-7xl px-3 py-4">
+    return (<section className="mx-auto w-full max-w-[1800px] px-2 py-4 sm:px-3">
         <nav aria-label="Breadcrumb" className="mb-3 flex items-center gap-1.5 text-[10px]">
           <Link to="/account/orders" className="text-cyan-800 hover:underline">Your Account</Link>
           <ChevronRight className="h-3 w-3 text-slate-400"/>
@@ -311,6 +312,7 @@ export const AccountModal = () => {
             {accountActiveTab === 'support' && 'Customer Service'}
             {accountActiveTab === 'returns' && 'Returns & Refunds'}
             {accountActiveTab === 'payments' && 'Payment Methods'}
+            {accountActiveTab === 'vendor-request' && 'Request to Become a Vendor'}
           </span>
         </nav>
         {/* Top Header & User Profile Bar */}
@@ -424,7 +426,7 @@ export const AccountModal = () => {
             </form>
           </div>)}
 
-        <div className="grid items-start gap-3 md:grid-cols-[224px_minmax(0,1fr)]">
+        <div className="grid items-start gap-3 md:grid-cols-[190px_minmax(0,1fr)]">
           <aside className="rounded-lg border border-slate-200 bg-white p-3">
             <h2 className="mb-2 border-b border-slate-200 pb-2 text-xs font-bold text-slate-900">Quick links</h2>
             <nav aria-label="Account sections" className="space-y-0.5">
@@ -434,6 +436,7 @@ export const AccountModal = () => {
             { id: 'support', label: 'Customer Service', icon: Headphones },
             { id: 'returns', label: 'Returns & Refunds', icon: RotateCcw },
             { id: 'payments', label: `Payment Methods (${paymentMethods.length})`, icon: CreditCard },
+            { id: 'vendor-request', label: 'Request to become a vendor', icon: Store },
         ].map(({ id, label, icon: Icon }) => (<button key={id} onClick={() => setAccountActiveTab(id)} className={`flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-xs transition-colors ${accountActiveTab === id
                 ? 'bg-slate-100 font-bold text-slate-900'
                 : 'text-slate-700 hover:bg-slate-50'}`}>
@@ -445,17 +448,21 @@ export const AccountModal = () => {
           </aside>
 
           <div className="min-w-0 overflow-hidden rounded-lg border border-slate-200 bg-white">
-            {accountActiveTab !== 'orders' && (<div className="border-b border-slate-200 px-4 py-3">
+            {accountActiveTab !== 'orders' && accountActiveTab !== 'vendor-request' && (<div className="border-b border-slate-200 px-4 py-3">
               <h2 className="text-lg font-bold text-slate-900">
                 {accountActiveTab === 'orders' && 'Your Orders'}
                 {accountActiveTab === 'addresses' && 'Your Addresses'}
                 {accountActiveTab === 'support' && 'Customer Service'}
                 {accountActiveTab === 'returns' && 'Returns & Refunds'}
                 {accountActiveTab === 'payments' && 'Payment Methods'}
+                {accountActiveTab === 'vendor-request' && 'Request to Become a Vendor'}
               </h2>
             </div>)}
             <div className={accountActiveTab === 'orders' ? 'p-0' : 'bg-white p-3 sm:p-4'}>
           {accountActiveTab === 'orders' && <OrdersHistoryModal embeddedInAccount/>}
+          {accountActiveTab === 'vendor-request' && (
+            <VendorRequestForm userProfile={userProfile} addresses={addresses} />
+          )}
 
           {/* ================= TAB 2: ADDRESSES (ADD & EDIT OPTIONS) ================= */}
           {accountActiveTab === 'addresses' && (<div className="space-y-5 max-w-3xl mx-auto">

@@ -51,7 +51,7 @@ const categories = new Set([
   'electronics',
   'kitchen',
 ]);
-const accountSections = new Set(['orders', 'addresses', 'support', 'returns', 'payments']);
+const accountSections = new Set(['orders', 'addresses', 'support', 'returns', 'payments', 'vendor-request']);
 
 function HomeRoute() {
   const {
